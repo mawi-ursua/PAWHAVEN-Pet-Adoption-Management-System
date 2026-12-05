@@ -34,3 +34,21 @@ class AdoptionApplicationForm(forms.ModelForm):
         model = AdoptionApplication
         fields = ["applicant_name", "email", "phone", "home_experience"]
         widgets = {"home_experience": forms.Textarea(attrs={"rows": 5})}
+
+    
+    def clean_email(self):
+        email = self.cleaned_data["email"].strip().lower()
+        already_applied = AdoptionApplication.objects.filter(
+            email__iexact=email,
+            status__in=[
+                AdoptionApplication.Status.PENDING,
+                AdoptionApplication.Status.APPROVED,
+            ],
+        ).exists()
+        if already_applied:
+            raise forms.ValidationError(
+                "This email already has an adoption application. "
+                "Only 1 application per email is allowed.",
+                code="duplicate_email",
+            )
+        return email
