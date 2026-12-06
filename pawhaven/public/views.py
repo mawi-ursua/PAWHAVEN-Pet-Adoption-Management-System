@@ -1,9 +1,9 @@
 from django.contrib import messages
+from django.contrib.auth import login
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import AdoptionApplicationForm, ContactForm, RescueReportForm
+from .forms import AdoptionApplicationForm, ContactForm, RescueReportForm, SignUpForm
 from .models import Pet, RescueReport, ShelterSettings
-
 
 def home(request):
     return render(request, "public/home.html")
@@ -69,3 +69,13 @@ def contact(request):
         "public/contact.html",
         {"form": form, "shelter": ShelterSettings.load()},
     )
+
+def signup(request):
+    if request.user.is_authenticated:
+        return redirect("home")
+    form = SignUpForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        user = form.save()
+        login(request, user)
+        return redirect("home")
+    return render(request, "public/signup.html", {"form": form})

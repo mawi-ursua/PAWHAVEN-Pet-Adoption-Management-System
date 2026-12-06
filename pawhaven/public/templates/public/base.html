@@ -21,6 +21,12 @@
       <a href="{% url 'adoptable_pets' %}" class="{% if request.resolver_match.url_name == 'adoptable_pets' %}active{% endif %}">Adoptable Pets</a>
       <a href="{% url 'report_rescue' %}" class="{% if request.resolver_match.url_name == 'report_rescue' %}active{% endif %}">Report Rescue</a>
       <a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a>
+      {% if request.user.is_authenticated %}
+      <form method="post" action="{% url 'logout' %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" style="background:none;border:1px solid #fff;color:#fff;border-radius:999px;padding:4px 14px;font:inherit;font-size:.7rem;font-weight:700;text-transform:uppercase;cursor:pointer;">Log out</button>
+      </form>
+      {% endif %}
     </nav>
   </header>
 

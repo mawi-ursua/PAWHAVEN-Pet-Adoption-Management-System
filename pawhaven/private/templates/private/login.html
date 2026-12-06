@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Admin Login | PawHaven</title>
+  <title>{% if public_login %}Sign in{% else %}Admin Login{% endif %} | PawHaven</title>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/private.css' %}">
 </head>
@@ -12,9 +12,9 @@
     {% csrf_token %}
     <div class="m-brand login-brand">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="currentColor"/></svg>
-      <span><em>PawHaven</em><small>Admin Management</small></span>
+      <span><em>PawHaven</em><small>{% if public_login %}Adopt &amp; Rescue{% else %}Admin Management{% endif %}</small></span>
     </div>
-    <h1>Admin sign in</h1>
+    <h1>{% if public_login %}Sign in{% else %}Admin sign in{% endif %}</h1>
     {{ form.non_field_errors }}
     <label for="{{ form.username.id_for_label }}">Username</label>
     {{ form.username }}
@@ -22,6 +22,11 @@
     {{ form.password }}
     <input type="hidden" name="next" value="{{ next }}">
     <button type="submit" class="m-btn m-btn-dark">Sign in</button>
+    {% if public_login %}
+    <p style="text-align:center; font-size:.75rem; margin-top:8px;">
+      No account yet? <a href="{% url 'signup' %}"><u>Create one</u></a>
+    </p>
+    {% endif %}
   </form>
 </body>
 </html>
