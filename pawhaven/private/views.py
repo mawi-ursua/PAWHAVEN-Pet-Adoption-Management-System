@@ -161,6 +161,18 @@ def application_decide(request, pk, decision):
     )
     return redirect("private:applications")
 
+@staff_required
+@require_POST
+def application_delete(request, pk):
+    application = get_object_or_404(AdoptionApplication, pk=pk)
+    if application.status != AdoptionApplication.Status.REJECTED:
+        messages.error(request, "Only rejected applications can be deleted.")
+        return redirect("private:applications")
+    name = application.applicant_name
+    application.delete()
+    messages.success(request, f"Application from {name} was deleted.")
+    return redirect("private:applications")
+
 
 # ------------------------------------------------------------------- Rescue
 @staff_required

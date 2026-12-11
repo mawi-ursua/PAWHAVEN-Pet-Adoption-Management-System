@@ -1,27 +1,49 @@
 {% extends "public/base.html" %}
 {% block title %}Adopt {{ pet.name }} | PawHaven{% endblock %}
-{% block body_class %}page-contact{% endblock %}
+{% block body_class %}page-apply{% endblock %}
 
 {% block content %}
-<main>
-  <section class="contact-body" style="min-height: calc(100vh - 56px); align-items: flex-start;">
-    <div class="contact-info">
-      {% if pet.photo %}<img src="{{ pet.photo.url }}" alt="{{ pet.name }}" style="width:100%;border-radius:16px;margin-bottom:16px;">{% endif %}
-      <h2 style="font-size:1.6rem;">Adopt {{ pet.name }}</h2>
-      <p style="font-weight:500;">{{ pet.status_label }}</p>
+<main class="apply">
+  <form method="post" class="adopt-card">
+    {% csrf_token %}
+    <div class="adopt-head">Adoption Form <small>Applying for {{ pet.name }}</small></div>
+    {{ form.non_field_errors }}
+
+    <div class="adopt-body">
+      <div class="adopt-col">
+        <h2>Applicant Personal Information</h2>
+        {% include "public/_field.html" with field=form.applicant_name %}
+        {% include "public/_field.html" with field=form.phone %}
+        {% include "public/_field.html" with field=form.email %}
+        {% include "public/_field.html" with field=form.address %}
+        {% include "public/_field.html" with field=form.age %}
+        {% include "public/_field.html" with field=form.civil_status %}
+        {% include "public/_field.html" with field=form.occupation %}
+      </div>
+
+      <div class="adopt-col">
+        <h2>Housing &amp; Living Environment</h2>
+        {% include "public/_field.html" with field=form.home_type %}
+        {% include "public/_field.html" with field=form.living_space %}
+
+        <h2>Household &amp; Compatibility</h2>
+        {% include "public/_field.html" with field=form.has_allergies %}
+        {% include "public/_field.html" with field=form.hours_alone %}
+
+        <h2>Pet Experience &amp; History</h2>
+        {% include "public/_field.html" with field=form.owned_pet_before %}
+        {% include "public/_field.html" with field=form.previous_pets_outcome %}
+        {% include "public/_field.html" with field=form.pets_vaccinated %}
+
+        <h2>Financial Capability</h2>
+        {% include "public/_field.html" with field=form.monthly_budget %}
+        {% include "public/_field.html" with field=form.emergency_costs %}
+      </div>
     </div>
-    <form method="post" class="contact-form">
-      {% csrf_token %}
-      <label for="{{ form.applicant_name.id_for_label }}">Full name</label>
-      {{ form.applicant_name }}{{ form.applicant_name.errors }}
-      <label for="{{ form.email.id_for_label }}">Email</label>
-      {{ form.email }}{{ form.email.errors }}
-      <label for="{{ form.phone.id_for_label }}">Phone (optional)</label>
-      {{ form.phone }}{{ form.phone.errors }}
-      <label for="{{ form.home_experience.id_for_label }}">Tell us about your home and experience with pets</label>
-      {{ form.home_experience }}{{ form.home_experience.errors }}
-      <button type="submit" class="btn btn-dark btn-small">Submit application</button>
-    </form>
-  </section>
+
+    <div class="center">
+      <button type="submit" class="btn btn-dark">Submit</button>
+    </div>
+  </form>
 </main>
 {% endblock %}

@@ -26,6 +26,7 @@ urlpatterns = [
     path("pets/<int:pk>/edit/", views.pet_edit, name="pet_edit"),
     path("pets/<int:pk>/delete/", views.pet_delete, name="pet_delete"),
     path("applications/", views.application_list, name="applications"),
+    path("applications/<int:pk>/delete/", views.application_delete, name="application_delete"),
     path(
         "applications/<int:pk>/<str:decision>/",
         views.application_decide,

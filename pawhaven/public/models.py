@@ -67,23 +67,65 @@ class Pet(models.Model):
         years, months = divmod(self.age_months, 12)
         return f"{years} yr" + (f" {months} mo" if months else "")
 
-
 class AdoptionApplication(models.Model):
     class Status(models.TextChoices):
         PENDING = "pending", "Pending"
         APPROVED = "approved", "Approved"
         REJECTED = "rejected", "Rejected"
 
+    class YesNo(models.TextChoices):
+        YES = "yes", "Yes"
+        NO = "no", "No"
+
+    class CivilStatus(models.TextChoices):
+        SINGLE = "single", "Single"
+        MARRIED = "married", "Married"
+        WIDOWED = "widowed", "Widowed"
+        SEPARATED = "separated", "Separated"
+
+    class HomeType(models.TextChoices):
+        HOUSE = "house", "House"
+        APARTMENT = "apartment", "Apartment / Condo"
+        TOWNHOUSE = "townhouse", "Townhouse"
+        OTHER = "other", "Other"
+
+    class LivingSpace(models.TextChoices):
+        OWN = "own", "I own it"
+        RENT = "rent", "I rent it"
+
     pet = models.ForeignKey(
         Pet, on_delete=models.CASCADE, related_name="applications"
     )
+
+    # Applicant personal information
     applicant_name = models.CharField("full name", max_length=100)
+    phone = models.CharField("contact number", max_length=30, blank=True)
     email = models.EmailField()
-    phone = models.CharField(max_length=30, blank=True)
-    home_experience = models.TextField(
-        "home and experience",
-        help_text="Tell us about your home and any experience with pets.",
-    )
+    address = models.CharField(max_length=255, blank=True)
+    age = models.PositiveSmallIntegerField(null=True, blank=True)
+    civil_status = models.CharField(max_length=10, choices=CivilStatus.choices, blank=True)
+    occupation = models.CharField(max_length=100, blank=True)
+
+    # Housing & living environment
+    home_type = models.CharField(max_length=10, choices=HomeType.choices, blank=True)
+    living_space = models.CharField(max_length=5, choices=LivingSpace.choices, blank=True)
+
+    # Household & compatibility
+    has_allergies = models.CharField(max_length=3, choices=YesNo.choices, blank=True)
+    hours_alone = models.PositiveSmallIntegerField(null=True, blank=True)
+
+    # Pet experience & history
+    owned_pet_before = models.CharField(max_length=3, choices=YesNo.choices, blank=True)
+    previous_pets_outcome = models.TextField(blank=True)
+    pets_vaccinated = models.CharField(max_length=3, choices=YesNo.choices, blank=True)
+
+    # Financial capability
+    monthly_budget = models.PositiveIntegerField(null=True, blank=True)
+    emergency_costs = models.CharField(max_length=3, choices=YesNo.choices, blank=True)
+
+    # Short summary built automatically (shown in the staff table)
+    home_experience = models.TextField("home and experience", blank=True)
+
     status = models.CharField(
         max_length=10, choices=Status.choices, default=Status.PENDING
     )
@@ -94,6 +136,7 @@ class AdoptionApplication(models.Model):
 
     def __str__(self):
         return f"{self.applicant_name} -> {self.pet.name}"
+
 
 
 class RescueReport(models.Model):
