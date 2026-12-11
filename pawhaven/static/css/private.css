@@ -44,10 +44,11 @@ a {
   gap: 10px;
 }
 
-.m-brand svg {
+.m-brand svg,
+.m-brand img {
   width: 30px;
   height: 30px;
-  color: #d5e3ec;
+  object-fit: contain;
 }
 
 .m-brand span {
@@ -124,9 +125,11 @@ a {
   font-size: 1.2rem;
 }
 
-.m-sidebar a svg {
+.m-sidebar a svg,
+.m-sidebar a img {
   width: 26px;
   height: 26px;
+  object-fit:contain;
   flex: none;
 }
 
@@ -321,8 +324,9 @@ a {
 }
 
 .card-title {
-  font-size: 1.1rem;
-  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .card-sub {
@@ -690,6 +694,13 @@ a {
   color: var(--slate);
 }
 
+.settings-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex: none;
+}
+
 /* Mobile-only parts (hidden on desktop) */
 .nav-toggle, .m-burger, .m-overlay, .m-drawer-brand, .m-drawer-out, .m-page-title {
   display: none;
@@ -720,9 +731,11 @@ a {
     background: #dbe6ed;
   }
 
-  .m-brand svg {
+  .m-brand svg,
+  .m-brand img {
     width: 42px;
     height: 42px;
+    object-fit: contain;
   }
 
   .m-brand em, .m-brand small {
@@ -790,9 +803,11 @@ a {
     color: #d5e3ec;
   }
 
-  .m-drawer-brand svg {
+  .m-drawer-brand svg 
+  .m-drawer-brand img{
     width: 84px;
     height: 84px;
+    object-fit: contain;
   }
 
   .m-drawer-brand em {
@@ -816,9 +831,11 @@ a {
     color: var(--white);
   }
 
-  .m-sidebar a svg {
+  .m-sidebar a svg,
+  .m-sidebar a img {
     width: 22px;
     height: 22px;
+    object-fit: contain;
   }
 
   .m-drawer-out {

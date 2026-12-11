@@ -1,14 +1,15 @@
 {% extends "private/base.html" %}
 {% block title %}Settings{% endblock %}
-
 {% block content %}
+
+{% load static %}
 <section class="page-head">
   <div><h1>Shelter Settings</h1><small>Manage shelter information, adoption rules, and staff members all in one place.</small></div>
   <button class="m-btn m-btn-dark" type="submit" form="shelter-form" name="save_shelter" value="1">Save Settings</button>
 </section>
 
 <section class="m-card">
-  <h2 class="card-title">&#8962; Shelter Information</h2>
+  <h2 class="card-title"><img src="{% static 'img/icon-shelter.png' %}" alt="" class="settings-icon"> Shelter Information</h2>
   <p class="card-sub">Update your shelter details</p>
   <form id="shelter-form" method="post" class="stack">
     {% csrf_token %}
@@ -27,7 +28,7 @@
 </section>
 
 <section class="m-card">
-  <h2 class="card-title">&#128100; Admin Account</h2>
+  <h2 class="card-title"><img src="{% static 'img/icon-admin.png' %}" alt="" class="settings-icon"> Admin Account</h2>
   <p class="card-sub">Update your account details</p>
   <form method="post" class="stack">
     {% csrf_token %}

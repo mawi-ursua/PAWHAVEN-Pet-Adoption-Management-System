@@ -15,9 +15,21 @@
       <p class="tagline">We connect loving hearts with loyal companions<br>and build a kinder world together</p>
       <hr>
       <ul class="pillars">
-        <li><span class="pillar-icon">&#8962;</span><strong>Adopt</strong><small>Save a life</small></li>
-        <li><span class="pillar-icon">&#9825;</span><strong>Support</strong><small>Make a difference</small></li>
-        <li><span class="pillar-icon">&#9786;</span><strong>Community</strong><small>We're in this together</small></li>
+        <li>
+          <img src="{% static 'img/icon-adopt.png' %}" alt="Adopt icon" class="pillar-icon">
+          <span>Adopt</span>
+          <small>Save a life</small>
+        </li>
+        <li>
+          <img src="{% static 'img/icon-support.png' %}" alt="Support icon" class="pillar-icon">
+          <span>Support</span>
+          <small>Make a difference</small>
+        </li>
+        <li>
+          <img src="{% static 'img/icon-community.png' %}" alt="Community icon" class="pillar-icon">
+          <span>Community</span>
+          <small>We're in this together</small>
+        </li>
       </ul>
       <div class="hero-buttons">
         <a class="btn btn-outline" href="{% url 'adoptable_pets' %}">Adopt a Pet</a>
