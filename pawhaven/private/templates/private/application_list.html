@@ -19,13 +19,36 @@
       <tr>
         <td>{{ app.applicant_name }}<br><small>{{ app.email }}{% if app.phone %} · {{ app.phone }}{% endif %}</small></td>
         <td>{{ app.pet.name }}</td>
-        <td class="wrap">{{ app.home_experience|truncatechars:120 }}</td>
+        <td class="wrap">
+  {{ app.home_experience|truncatechars:120 }}
+  {% if app.age %}
+  <details>
+    <summary><small><u>View full answers</u></small></summary>
+    <small>
+      <strong>Address:</strong> {{ app.address }}<br>
+      <strong>Age:</strong> {{ app.age }} · {{ app.get_civil_status_display }} · {{ app.occupation }}<br>
+      <strong>Home:</strong> {{ app.get_home_type_display }}, {{ app.get_living_space_display }}<br>
+      <strong>Allergies in household:</strong> {{ app.get_has_allergies_display }}<br>
+      <strong>Hours alone/day:</strong> {{ app.hours_alone }}<br>
+      <strong>Owned a pet before:</strong> {{ app.get_owned_pet_before_display }}<br>
+      <strong>Previous pets:</strong> {{ app.previous_pets_outcome|default:"—" }}<br>
+      <strong>Current pets vaccinated &amp; neutered:</strong> {{ app.get_pets_vaccinated_display|default:"—" }}<br>
+      <strong>Monthly budget:</strong> PHP {{ app.monthly_budget }}<br>
+      <strong>Can cover emergency vet costs:</strong> {{ app.get_emergency_costs_display }}
+    </small>
+  </details>
+  {% endif %}
+</td>
         <td>{{ app.created_at|date:"m-d-Y" }}</td>
         <td><span class="tag tag-{{ app.status }}">{{ app.get_status_display }}</span></td>
         <td class="actions">
           {% if app.status == 'pending' %}
           <form method="post" action="{% url 'private:application_decide' app.pk 'approved' %}">{% csrf_token %}<button class="tag tag-approved btn-tag" type="submit">Approve</button></form>
           <form method="post" action="{% url 'private:application_decide' app.pk 'rejected' %}">{% csrf_token %}<button class="tag tag-rejected btn-tag" type="submit">Reject</button></form>
+          {% elif app.status == 'rejected' %}
+          <form method="post" action="{% url 'private:application_delete' app.pk %}" onsubmit="return confirm('Delete the application from {{ app.applicant_name|escapejs }}? This cannot be undone.');">
+            {% csrf_token %}<button class="tag tag-rejected btn-tag" type="submit">Delete</button>
+          </form>
           {% else %}&mdash;{% endif %}
         </td>
       </tr>
