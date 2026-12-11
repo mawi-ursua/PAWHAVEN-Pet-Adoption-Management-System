@@ -17,13 +17,11 @@
     <tbody>
       {% for app in applications %}
       <tr>
-<<<<<<< HEAD
         <td data-label="Applicant"><span>{{ app.applicant_name }}<br><small>{{ app.email }}{% if app.phone %} · {{ app.phone }}{% endif %}</small></span></td>
         <td data-label="Requested Pet">{{ app.pet.name }}</td>
         <td data-label="Home and Experience" class="wrap">{{ app.home_experience|truncatechars:120 }}</td>
         <td data-label="Date">{{ app.created_at|date:"m-d-Y" }}</td>
         <td data-label="Status"><span class="tag tag-{{ app.status }}">{{ app.get_status_display }}</span></td>
-=======
         <td>{{ app.applicant_name }}<br><small>{{ app.email }}{% if app.phone %} · {{ app.phone }}{% endif %}</small></td>
         <td>{{ app.pet.name }}</td>
         <td class="wrap">
@@ -48,7 +46,6 @@
 </td>
         <td>{{ app.created_at|date:"m-d-Y" }}</td>
         <td><span class="tag tag-{{ app.status }}">{{ app.get_status_display }}</span></td>
->>>>>>> origin/newedit
         <td class="actions">
           {% if app.status == 'pending' %}
           <form method="post" action="{% url 'private:application_decide' app.pk 'approved' %}">{% csrf_token %}<button class="tag tag-approved btn-tag" type="submit">Approve</button></form>
